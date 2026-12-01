@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автосервис «Ключ»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: надёжный гаражный мастер: прямо, цифрами, без обмана
+   IDEA: заказ-наряд автосервиса: отмечаешь работы и сразу видишь сумму
+   PICTURE: машина на подъёмнике в боксе с синими воротами
+   COLOUR and TYPE: рабочий синий + белый + сигнальный оранжевый; Russo One для заголовков
+   LAYOUT: шапка, герой с боксом, калькулятор стоимости, почему мы, контакты */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#0f1b2d,#eef3fa);
+--blue:#0057b8;--or:#ff6a13;--soft:light-dark(#eef3fa,#12223a);--line:light-dark(#d6e0ec,#24395a);--mut:light-dark(#4b5b72,#a9b8cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.band{padding:clamp(28px,4.5vw,68px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Russo One",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,56px)}h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:22px}h3{font-size:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;background:var(--or);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{font:400 22px "Russo One",sans-serif;margin-right:auto;color:#fff;text-decoration:none}
+.nav a{color:#dbe8fb;text-decoration:none}.nav a:hover{text-decoration:underline}
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#d4e3f8;font-size:17px;max-width:30em;margin:18px 0 26px}
+.pts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.pts span{border:1.5px solid #6d9de0;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.fig{position:relative;aspect-ratio:6/5}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.lift{animation:lift 5s ease-in-out infinite alternate}
+@keyframes lift{from{transform:translateY(14px)}to{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.lift{animation:none}html{scroll-behavior:auto}}
+.calc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.cls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.cls button{min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer}
+.cls button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.jobs{display:grid;gap:8px}
+.job{display:flex;gap:14px;align-items:center;padding:12px 16px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+.job:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.job input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.job span{flex:1}.job small{display:block;color:var(--mut);font-size:14px}
+.job b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.order{background:var(--blue);color:#fff;border-radius:12px;padding:24px;position:sticky;top:90px}
+.order ul{list-style:none;margin:16px 0;padding:0;display:grid;gap:6px;color:#d4e3f8;font-size:15px}
+.order li{display:flex;justify-content:space-between;gap:12px}.order li b{color:#fff;white-space:nowrap}
+.tot{border-top:1px dashed #6d9de0;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tot b{font:400 clamp(30px,4vw,40px) "Russo One",sans-serif;white-space:nowrap}
+.order p{font-size:13px;color:#b9cff0;margin:12px 0 16px}
+.empty{color:#b9cff0}
+.soft{background:var(--soft)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
+.why p,.info p{margin:6px 0 0;color:var(--mut)}
+.why div{border-top:4px solid var(--or);padding-top:14px}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+footer{background:var(--blue);color:#c6d8f2;font-size:14px}
+@media(max-width:860px){.hero .wrap,.calc{grid-template-columns:minmax(0,1fr)}.order{position:static}}
+@media(max-width:600px){.nav a:not(.logo){display:none}.hero .wrap{display:flex;flex-direction:column}.fig{order:-1;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="logo" href="#top">КЛЮЧ · автосервис</a><a href="#calc">Цены</a><a href="#why">Почему мы</a><a href="#where">Контакты</a></div></header>
+
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Ремонт без сюрпризов в чеке</h1>
+    <p>Обслуживаем легковые машины и кроссоверы в Иркутске. Цену называем до начала работ, а старые детали отдаём вам в руки.</p>
+    <a class="btn" href="#calc">Посчитать стоимость</a>
+    <div class="pts"><span>Гарантия на работы</span><span>Запчасти ваши или наши</span><span>Ждите в зоне отдыха</span></div>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 480 400">
+      <rect width="480" height="400" rx="14" fill="#0a468f"/>
+      <!-- ворота бокса -->
+      <rect x="40" y="40" width="400" height="290" rx="6" fill="#083a77"/>
+      <g stroke="#0d5bb5" stroke-width="3"><path d="M40 80h400M40 120h400M40 160h400M40 200h400M40 240h400M40 280h400"/></g>
+      <rect x="40" y="20" width="400" height="24" rx="4" fill="#ff6a13"/>
+      <text x="240" y="38" text-anchor="middle" font-family="'Russo One',sans-serif" font-size="16" fill="#fff">БОКС 2</text>
+      <!-- пол -->
+      <path d="M0 330h480v56a14 14 0 0 1-14 14H14A14 14 0 0 1 0 386z" fill="#062b5a"/>
+      <g fill="#ffcc00"><path d="M40 344h30l-10 12H30zM110 344h30l-10 12h-30zM180 344h30l-10 12h-30zM250 344h30l-10 12h-30zM320 344h30l-10 12h-30zM390 344h30l-10 12h-30z"/></g>
+      <!-- стойки подъёмника -->
+      <rect x="86" y="120" width="18" height="214" fill="#d9e2ef"/><rect x="376" y="120" width="18" height="214" fill="#d9e2ef"/>
+      <rect x="104" y="120" width="5" height="214" fill="#8a9bb3"/><rect x="371" y="120" width="5" height="214" fill="#8a9bb3"/>
+      <g class="lift">
+        <!-- лапы -->
+        <rect x="100" y="236" width="90" height="10" rx="3" fill="#ff6a13"/><rect x="290" y="236" width="90" height="10" rx="3" fill="#ff6a13"/>
+        <!-- машина -->
+        <ellipse cx="240" cy="246" rx="130" ry="8" fill="#03214a" opacity=".5"/>
+        <path d="M112 226 q0 -26 26 -30 l40 -6 q18 -34 56 -40 h52 q34 4 60 40 l28 6 q20 4 20 30 z" fill="#f4f7fb"/>
+        <path d="M192 188 q14 -26 42 -30 h42 q22 4 38 30z" fill="#7fb6f0"/>
+        <path d="M252 158 v30" stroke="#f4f7fb" stroke-width="6"/>
+        <path d="M112 214 h282" stroke="#ff6a13" stroke-width="6"/>
+        <circle cx="170" cy="230" r="24" fill="#16202e"/><circle cx="170" cy="230" r="10" fill="#c3cfdf"/>
+        <circle cx="320" cy="230" r="24" fill="#16202e"/><circle cx="320" cy="230" r="10" fill="#c3cfdf"/>
+        <rect x="380" y="204" width="12" height="8" rx="2" fill="#ffcc00"/>
+      </g>
+      <!-- ключ -->
+      <g transform="translate(410 300) rotate(-30)"><rect x="-6" y="-40" width="12" height="60" rx="5" fill="#d9e2ef"/><path d="M-16 -50 a16 16 0 1 1 32 0 h-8 v8 h-16 v-8z" fill="#d9e2ef"/></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band" id="calc"><div class="wrap">
+  <h2>Посчитайте стоимость заранее</h2>
+  <div class="calc">
+    <div>
+      <div style="font-weight:700;margin-bottom:8px">Ваша машина</div>
+      <div class="cls" id="cls"></div>
+      <div style="font-weight:700;margin-bottom:8px">Что нужно сделать</div>
+      <div class="jobs" id="jobs"></div>
+      <p class="note">Вымышленный автосервис: сайт сделан как пример для портфолио, цены условные. Стоимость указана за работу, без запчастей.</p>
+    </div>
+    <aside class="order" aria-live="polite">
+      <h3>Заказ-наряд</h3>
+      <ul id="lines"></ul>
+      <div class="tot"><span>Итого за работу</span><b id="sum">0 ₽</b></div>
+      <p>Окончательную цену мастер подтвердит после осмотра. Если она изменится, сначала позвоним и согласуем.</p>
+      <a class="btn" href="#where" style="width:100%">Записаться в сервис</a>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band soft" id="why"><div class="wrap">
+  <h2>Почему к нам возвращаются</h2>
+  <div class="why">
+    <div><h3>Цена до начала работ</h3><p>Сначала диагностика и смета, потом ремонт. Без «а тут ещё вот это нашли».</p></div>
+    <div><h3>Видно, что делаем</h3><p>Присылаем фото и видео поломки в мессенджер, старые детали отдаём.</p></div>
+    <div><h3>Гарантия</h3><p>На все работы даём гарантию, срок указан в заказ-наряде.</p></div>
+    <div><h3>Зимняя готовность</h3><p>Перед морозами проверяем аккумулятор, стартер и печку.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="where"><div class="wrap">
+  <h2>Контакты</h2>
+  <div class="why info">
+    <div><h3>Адрес</h3><p>Иркутск, ул. Байкальская (условный адрес)</p></div>
+    <div><h3>Часы работы</h3><p>Пн–Сб 9:00–20:00, Вс 10:00–18:00</p></div>
+    <div><h3>Запись</h3><p>+7 (3952) 00-00-00</p></div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:22px"><div class="wrap">Автосервис «Ключ», пример сайта</div></footer>
+
+<script>{
+const classes=[['Легковая',1],['Кроссовер',1.2],['Внедорожник',1.4]];
+const jobs=[['Замена масла и фильтра','30 минут',900],['Компьютерная диагностика','Считываем ошибки, даём отчёт',1200],['Замена тормозных колодок','Одна ось',1500],['Шиномонтаж','4 колеса, балансировка',2400],['Развал-схождение','С отчётом до и после',2000],['Замена ремня ГРМ','С роликами',6500],['Проверка перед зимой','Аккумулятор, стартер, печка, антифриз',800],['Заправка кондиционера','С проверкой на утечку',2200]];
+let k=0;const on=new Set([0,1]);
+const rub=v=>Math.round(v/10)*10;const f=v=>rub(v).toLocaleString('ru-RU')+' ₽';
+const $=id=>document.getElementById(id);
+function draw(){
+  $('cls').innerHTML=classes.map((c,i)=>`<button type="button" aria-pressed="${i===k}" data-i="${i}">${c[0]}</button>`).join('');
+  $('jobs').innerHTML=jobs.map((j,i)=>`<label class="job"><input type="checkbox" data-i="${i}" ${on.has(i)?'checked':''}><span>${j[0]}<small>${j[1]}</small></span><b>${f(j[2]*classes[k][1])}</b></label>`).join('');
+  sum();
+}
+function sum(){
+  const sel=[...on].sort((a,b)=>a-b);
+  $('lines').innerHTML=sel.length?sel.map(i=>`<li><span>${jobs[i][0]}</span><b>${f(jobs[i][2]*classes[k][1])}</b></li>`).join(''):'<li class="empty">Отметьте нужные работы слева</li>';
+  $('sum').textContent=f(sel.reduce((s,i)=>s+rub(jobs[i][2]*classes[k][1]),0));
+}
+$('cls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.i;draw();$('cls').querySelector(`[data-i="${k}"]`).focus()});
+$('jobs').addEventListener('change',e=>{const i=+e.target.dataset.i;e.target.checked?on.add(i):on.delete(i);sum()});
+draw();
+}</script>
+<a href="index.html" style="position:fixed;left:12px;bottom:12px;z-index:9;background:#111;color:#fff;padding:10px 14px;border-radius:999px;font:600 14px Manrope,sans-serif;text-decoration:none">← Наглый сайт</a>
+</body>
+</html>

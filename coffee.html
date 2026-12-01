@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кофейня «Кедр»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплая сибирская кофейня, по-домашнему, без сладости
+   IDEA: меловая доска меню и стакан навынос с наклейкой
+   PICTURE: большой стакан с паром на фоне кедров и льда Байкала
+   COLOUR and TYPE: эспрессо-коричневый + молочный белый + ледяной голубой Байкала; Rubik для вывесок
+   LAYOUT: шапка, герой со стаканом, меню с вкладками, адрес и часы, футер */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf9,#1a110c);--ink:light-dark(#2a1a11,#f5ece4);
+--esp:#3a2418;--ice:#4fb3d9;--soft:light-dark(#f5ede4,#26190f);--line:light-dark(#e6d9cb,#3d2a1d);--mut:light-dark(#6d5a4d,#bfae9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.band{padding:clamp(28px,4.5vw,68px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Rubik,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.6vw,60px)}h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:22px}h3{font-size:20px;font-weight:500}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--ice);color:#0d2733;font-weight:700;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--esp);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{font:700 22px Rubik,sans-serif;margin-right:auto;text-decoration:none;color:#fff}
+.nav a{color:#f1e4d8;text-decoration:none}.nav a:hover{text-decoration:underline}
+.hero{background:var(--esp);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#e3d3c4;font-size:17px;max-width:30em;margin:18px 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;color:#e3d3c4;font-size:15px}.meta b{color:#fff;display:block;font:500 22px Rubik,sans-serif}
+.fig{position:relative;aspect-ratio:1/1;max-height:520px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.steam path{animation:up 4s ease-in-out infinite}.steam path:nth-child(2){animation-delay:1.3s}.steam path:nth-child(3){animation-delay:2.6s}
+@keyframes up{0%{opacity:0;transform:translateY(10px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-26px)}}
+@media(prefers-reduced-motion:reduce){.steam path{animation:none;opacity:.6}html{scroll-behavior:auto}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tab{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--esp);border-color:var(--esp);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px}
+.item{display:flex;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.item div{flex:1}.item small{display:block;color:var(--mut);font-size:14px}
+.item b{font:500 20px Rubik,sans-serif;white-space:nowrap}
+.new{font-size:12px;font-weight:700;background:var(--ice);color:#0d2733;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.soft{background:var(--soft)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.info p{margin:6px 0 0;color:var(--mut)}
+.hours{display:grid;grid-template-columns:auto auto;gap:4px 18px;margin-top:6px;color:var(--mut)}.hours span:nth-child(even){text-align:right;white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+footer{background:var(--esp);color:#cdb9a8;font-size:14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{max-height:380px}}
+@media(max-width:600px){.nav a:not(.logo){display:none}.hero .wrap{display:flex;flex-direction:column}.fig{order:-1;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="logo" href="#top">Кедр · кофе</a><a href="#menu">Меню</a><a href="#where">Где мы</a></div></header>
+
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Кофе, который греет в сибирский мороз</h1>
+    <p>Маленькая кофейня в центре Иркутска. Обжариваем зерно сами, печём каждое утро, наливаем с собой в стакан, который держит тепло до остановки.</p>
+    <a class="btn" href="#menu">Смотреть меню</a>
+    <div class="meta"><div><b>с 8:00</b>каждый день</div><div><b>от 150 ₽</b>эспрессо</div><div><b>своя выпечка</b>утром</div></div>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a28"/><stop offset="1" stop-color="#3a2418"/></linearGradient>
+        <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9ddd0"/><stop offset=".5" stop-color="#fffdf9"/><stop offset="1" stop-color="#d4c3b2"/></linearGradient>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#sky)"/>
+      <!-- лёд Байкала -->
+      <path d="M20 280 Q200 250 380 280 L380 300 A190 190 0 0 1 20 300z" fill="#4fb3d9"/>
+      <path d="M60 292 l40 -8 M150 286 l50 4 M250 290 l60 -6" stroke="#bfe8f7" stroke-width="4" stroke-linecap="round"/>
+      <!-- кедры -->
+      <g fill="#24170f"><path d="M50 280 l26 -90 l26 90z"/><path d="M80 284 l34 -130 l34 130z"/><path d="M290 282 l30 -110 l30 110z"/><path d="M325 286 l22 -70 l22 70z"/></g>
+      <!-- тень стакана -->
+      <ellipse cx="208" cy="352" rx="78" ry="12" fill="#1a0f09" opacity=".6"/>
+      <!-- стакан -->
+      <path d="M138 140 h124 l-16 208 h-92z" fill="url(#cup)"/>
+      <path d="M144 200 h112 l-6 80 h-100z" fill="#3a2418"/>
+      <rect x="160" y="222" width="80" height="36" rx="6" fill="#4fb3d9"/>
+      <text x="200" y="246" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="16" fill="#0d2733">КЕДР</text>
+      <rect x="128" y="118" width="144" height="26" rx="8" fill="#2a1a11"/>
+      <rect x="140" y="106" width="120" height="16" rx="8" fill="#3a2418"/>
+      <path d="M150 150 l-2 180" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/>
+      <g class="steam" fill="none" stroke="#f5ece4" stroke-width="6" stroke-linecap="round" opacity=".8">
+        <path d="M180 92 q-12 -16 0 -32 q12 -16 0 -32"/><path d="M204 92 q-12 -16 0 -32 q12 -16 0 -32"/><path d="M228 92 q-12 -16 0 -32 q12 -16 0 -32"/>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band" id="menu"><div class="wrap">
+  <h2>Меню</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="menu" id="list" role="tabpanel"></div>
+  <p class="note">Вымышленная кофейня: сайт сделан как пример для портфолио, цены условные.</p>
+</div></section>
+
+<section class="band soft" id="where"><div class="wrap">
+  <h2>Где мы</h2>
+  <div class="info">
+    <div><h3>Адрес</h3><p>Иркутск, ул. Урицкого (условный адрес). Вход со двора, ищите голубую дверь.</p></div>
+    <div><h3>Часы работы</h3><div class="hours"><span>Пн–Пт</span><span>8:00–21:00</span><span>Сб–Вс</span><span>9:00–22:00</span></div></div>
+    <div><h3>Связь</h3><p>+7 (3952) 00-00-00<br>Заказ навынос можно забрать через 10 минут после звонка.</p></div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:22px"><div class="wrap">Кофейня «Кедр», пример сайта</div></footer>
+
+<script>{
+const menu={
+  'Кофе':[['Эспрессо','30 мл, зерно своей обжарки',150],['Американо','250 / 350 мл',190],['Капучино','250 / 350 мл',230],['Латте','350 мл, можно на растительном молоке',250],['Раф кедровый','С кедровым орехом и сливками',290,1],['Флэт уайт','Двойной эспрессо и молоко',240]],
+  'Не кофе':[['Чай с облепихой','Облепиха, мёд, апельсин',220,1],['Какао','С маршмеллоу',210],['Чай байховый','Чёрный или зелёный',140],['Горячий шоколад','Густой, на молоке',260]],
+  'Выпечка':[['Круассан','Классический или с миндалём',160],['Синнабон','С корицей и сливочным кремом',190],['Сырники','Со сметаной и вареньем',280],['Пирожок с брусникой','Печём утром',120,1]]};
+const tabs=document.getElementById('tabs'),list=document.getElementById('list');
+let cur='Кофе';
+function draw(){
+  tabs.innerHTML=Object.keys(menu).map(k=>`<button class="tab" role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('');
+  list.innerHTML=menu[cur].map(i=>`<div class="item"><div>${i[0]}${i[3]?'<span class="new">новинка</span>':''}<small>${i[1]}</small></div><b>${i[2]} ₽</b></div>`).join('');
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.k;draw();tabs.querySelector(`[data-k="${cur}"]`).focus()});
+draw();
+}</script>
+<a href="index.html" style="position:fixed;left:12px;bottom:12px;z-index:9;background:#111;color:#fff;padding:10px 14px;border-radius:999px;font:600 14px Manrope,sans-serif;text-decoration:none">← Наглый сайт</a>
+</body>
+</html>

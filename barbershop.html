@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Барбершоп «Ангара»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: уверенный мастер-ремесленник, тепло и прямо, без пафоса
+   IDEA: вывеска старой цирюльни: полосатый столб, прайс на стене, запись в журнал
+   PICTURE: сцена: кресло барбера перед зеркалом, рядом крутится столб
+   COLOUR and TYPE: глубокий синий + белый + красный столба; Oswald для вывесок, Manrope для текста
+   LAYOUT: шапка, сцена-герой, прайс с висящими ценами, мастера, журнал записи, контакты */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1530);--ink:light-dark(#121a33,#eef1f8);
+--blue:light-dark(#17295a,#17295a);--soft:light-dark(#eef1f8,#152044);
+--line:light-dark(#d9deea,#26345e);--red:#d62828;--mut:light-dark(#4d5672,#aab3cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(32px,4vw,46px);margin-bottom:24px}h3{font-size:22px;font-weight:500}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;border:0;
+background:var(--red);color:#fff;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#b81f1f}.btn:focus-visible,input:focus-visible,select:focus-visible,.slot:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.btn.ghost{background:transparent;border:2px solid currentColor}
+/* шапка */
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{font:600 24px Oswald,sans-serif;text-decoration:none;display:flex;gap:10px;align-items:center;margin-right:auto}
+.logo i{width:10px;height:28px;border-radius:5px;background:repeating-linear-gradient(135deg,var(--red) 0 6px,#fff 6px 12px,#4b6fd6 12px 18px,#fff 18px 24px)}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 20px}.nav nav a{text-decoration:none;opacity:.9;padding:8px 0}.nav nav a:hover{opacity:1;text-decoration:underline}
+/* герой */
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:17px;max-width:30em;color:#d5dcf0;margin:18px 0 26px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:30px;padding-top:22px;border-top:1px solid #34478a}
+.facts b{display:block;font:600 26px Oswald,sans-serif;color:#fff}.facts span{font-size:14px;color:#b9c3e2}
+.fig{position:relative;aspect-ratio:8/7}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stripes{animation:roll 3s linear infinite}
+@keyframes roll{to{transform:translateY(-48px)}}
+@media(prefers-reduced-motion:reduce){.stripes{animation:none}html{scroll-behavior:auto}}
+/* прайс */
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 56px}
+.row{display:flex;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.row div{flex:1}.row small{display:block;color:var(--mut);font-size:14px}
+.row b{font:600 22px Oswald,sans-serif;white-space:nowrap}
+.row .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-6px);min-width:16px}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+/* мастера */
+.soft{background:var(--soft)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.card{background:var(--bg);border-radius:10px;padding:22px;border:1px solid var(--line)}
+.card svg{width:72px;height:72px;margin-bottom:12px}
+.card p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.tag{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--red)}
+/* запись */
+.book{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{min-width:72px;min-height:44px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.slot[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.err{color:var(--red);font-size:14px;min-height:1.2em;margin:0}
+.ticket{background:var(--blue);color:#fff;border-radius:10px;padding:26px;position:sticky;top:90px}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:18px 0 0}
+.ticket dt{color:#b9c3e2}.ticket dd{margin:0;font-weight:700;text-align:right}
+.ticket .sum{border-top:1px dashed #4a5f9e;margin-top:16px;padding-top:14px;display:flex;justify-content:space-between;font:600 26px Oswald,sans-serif}
+.ok{display:none}.done .ok{display:block}.done form{display:none}
+.ok h3{font-size:30px;margin-bottom:8px}
+/* контакты */
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.contacts h3{margin-bottom:6px}.contacts p{margin:0;color:var(--mut)}
+footer{background:var(--blue);color:#b9c3e2;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:860px){.hero .wrap,.book{grid-template-columns:minmax(0,1fr)}.ticket{position:static}}
+@media(max-width:600px){.nav nav{display:none}.hero .wrap{display:flex;flex-direction:column}.hero .fig{order:-1;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="#top"><i></i>Ангара</a>
+  <nav><a href="#prices">Услуги и цены</a><a href="#team">Мастера</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn" href="#book">Записаться</a>
+</div></header>
+
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Мужские стрижки в центре Иркутска</h1>
+    <p>Стрижём, бреем и оформляем бороду. Без очередей: выбираете мастера и время онлайн, приходите к назначенной минуте.</p>
+    <a class="btn" href="#book">Записаться онлайн</a>
+    <a class="btn ghost" href="#prices" style="margin-left:8px">Цены</a>
+    <div class="facts">
+      <div><b>10:00–21:00</b><span>ежедневно</span></div>
+      <div><b>от 900 ₽</b><span>стрижка</span></div>
+      <div><b>3 мастера</b><span>в смене</span></div>
+    </div>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 480 420">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22377a"/><stop offset="1" stop-color="#1a2b62"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7f9be8" stop-opacity=".55"/><stop offset=".5" stop-color="#3c58ad" stop-opacity=".3"/><stop offset="1" stop-color="#2a428f" stop-opacity=".5"/></linearGradient>
+        <linearGradient id="leather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a51d1d"/><stop offset=".6" stop-color="#d62828"/><stop offset="1" stop-color="#8e1818"/></linearGradient>
+        <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d97b3"/><stop offset=".45" stop-color="#f2f4fa"/><stop offset="1" stop-color="#6f7a98"/></linearGradient>
+        <clipPath id="pole"><rect x="392" y="96" width="34" height="190" rx="4"/></clipPath>
+      </defs>
+      <rect width="480" height="420" rx="14" fill="url(#wall)"/>
+      <!-- плитка пола -->
+      <path d="M0 330h480v76a14 14 0 0 1-14 14H14A14 14 0 0 1 0 406z" fill="#101b40"/>
+      <g stroke="#1d2c5c" stroke-width="2"><path d="M0 362h480M0 392h480M60 330l-30 90M140 330l-14 90M220 330v90M300 330l14 90M380 330l30 90"/></g>
+      <!-- зеркало -->
+      <rect x="70" y="40" width="240" height="210" rx="110" fill="#0f1a3d"/>
+      <rect x="82" y="52" width="216" height="186" rx="98" fill="url(#glass)"/>
+      <path d="M110 120 L170 70 M120 150 L210 75" stroke="#c9d6ff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>
+      <!-- полка -->
+      <rect x="60" y="250" width="260" height="12" rx="3" fill="#e8ecf6"/>
+      <rect x="84" y="226" width="14" height="24" rx="3" fill="#ffb703"/><rect x="104" y="218" width="12" height="32" rx="3" fill="#f2f4fa"/><rect x="262" y="230" width="22" height="20" rx="4" fill="#9fb3ea"/>
+      <!-- тень кресла -->
+      <ellipse cx="190" cy="392" rx="120" ry="14" fill="#08112b"/>
+      <!-- основание -->
+      <rect x="176" y="330" width="28" height="52" fill="url(#chrome)"/>
+      <ellipse cx="190" cy="384" rx="64" ry="11" fill="url(#chrome)"/>
+      <!-- подножка -->
+      <rect x="228" y="352" width="74" height="10" rx="4" fill="url(#chrome)"/>
+      <path d="M204 340 L238 356" stroke="#9aa4c0" stroke-width="7"/>
+      <!-- спинка -->
+      <rect x="118" y="176" width="112" height="140" rx="22" fill="url(#leather)"/>
+      <rect x="138" y="150" width="72" height="34" rx="14" fill="#8e1818"/>
+      <path d="M130 196 h88" stroke="#f08a8a" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+      <!-- сиденье -->
+      <rect x="104" y="296" width="172" height="40" rx="16" fill="url(#leather)"/>
+      <path d="M118 300 h140" stroke="#f08a8a" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+      <!-- подлокотники -->
+      <rect x="92" y="268" width="54" height="16" rx="8" fill="url(#chrome)"/>
+      <rect x="226" y="268" width="62" height="16" rx="8" fill="url(#chrome)"/>
+      <rect x="104" y="282" width="10" height="18" fill="#9aa4c0"/><rect x="268" y="282" width="10" height="18" fill="#9aa4c0"/>
+      <!-- столб -->
+      <rect x="400" y="286" width="18" height="96" fill="url(#chrome)"/>
+      <ellipse cx="409" cy="384" rx="34" ry="8" fill="url(#chrome)"/>
+      <g clip-path="url(#pole)">
+        <rect x="392" y="96" width="34" height="190" fill="#fff"/>
+        <g class="stripes">
+          <path id="s" d="M380 96 l60 -36 v14 l-60 36z" fill="#d62828"/>
+          <use href="#s" y="48"/><use href="#s" y="96"/><use href="#s" y="144"/><use href="#s" y="192"/><use href="#s" y="240"/>
+          <path id="b" d="M380 120 l60 -36 v8 l-60 36z" fill="#2f55c8"/>
+          <use href="#b" y="48"/><use href="#b" y="96"/><use href="#b" y="144"/><use href="#b" y="192"/><use href="#b" y="240"/>
+        </g>
+        <rect x="392" y="96" width="10" height="190" fill="#fff" opacity=".25"/>
+        <rect x="418" y="96" width="8" height="190" fill="#0b1433" opacity=".25"/>
+      </g>
+      <rect x="386" y="82" width="46" height="16" rx="6" fill="url(#chrome)"/>
+      <rect x="386" y="284" width="46" height="12" rx="5" fill="url(#chrome)"/>
+      <circle cx="409" cy="74" r="10" fill="url(#chrome)"/>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band" id="prices"><div class="wrap">
+  <h2>Услуги и цены</h2>
+  <div class="price" id="price"></div>
+  <p class="note">Это вымышленный барбершоп: сайт сделан как пример для портфолио, адрес и цены условные.</p>
+</div></section>
+
+<section class="band soft" id="team"><div class="wrap">
+  <h2>Мастера</h2>
+  <div class="team" id="teamList"></div>
+</div></section>
+
+<section class="band" id="book"><div class="wrap book" id="bookBox">
+  <div>
+    <h2>Онлайн-запись</h2>
+    <form id="f" novalidate>
+      <div class="two">
+        <label>Услуга<select id="svc"></select></label>
+        <label>Мастер<select id="mst"></select></label>
+      </div>
+      <label>Дата<input type="date" id="date"></label>
+      <div><div style="font-weight:600;font-size:15px;margin-bottom:6px">Время</div><div class="slots" id="slots"></div></div>
+      <div class="two">
+        <label>Имя<input id="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+        <label>Телефон<input id="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Записаться</button>
+    </form>
+    <div class="ok">
+      <h3>Готово, вы записаны</h3>
+      <p>Мы ждём вас в выбранное время. На настоящем сайте заявка сразу пришла бы владельцу, например в Telegram.</p>
+      <button class="btn ghost" type="button" id="again">Записаться ещё раз</button>
+    </div>
+  </div>
+  <aside class="ticket" aria-live="polite">
+    <h3>Ваша запись</h3>
+    <dl id="sumList"></dl>
+    <div class="sum"><span>Итого</span><span id="total">—</span></div>
+  </aside>
+</div></section>
+
+<section class="band soft" id="contacts"><div class="wrap">
+  <h2>Как нас найти</h2>
+  <div class="contacts">
+    <div><h3>Адрес</h3><p>Иркутск, ул. Карла Маркса (условный адрес)</p></div>
+    <div><h3>Часы работы</h3><p>Ежедневно с 10:00 до 21:00</p></div>
+    <div><h3>Телефон</h3><p>+7 (3952) 00-00-00</p></div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <span>Барбершоп «Ангара», пример сайта</span><span>Сделано для портфолио</span>
+</div></footer>
+
+<script>{
+const services=[
+  {n:'Мужская стрижка',d:'Мытьё головы, стрижка, укладка',p:1400,t:'60 мин'},
+  {n:'Стрижка машинкой',d:'Одна насадка, окантовка',p:900,t:'30 мин'},
+  {n:'Оформление бороды',d:'Форма, контур, горячее полотенце',p:1000,t:'40 мин'},
+  {n:'Стрижка и борода',d:'Полный комплекс',p:2200,t:'90 мин'},
+  {n:'Королевское бритьё',d:'Опасная бритва, распаривание, уход',p:1500,t:'45 мин'},
+  {n:'Детская стрижка',d:'До 12 лет',p:1000,t:'40 мин'}];
+const team=[
+  {n:'Дмитрий',r:'Старший мастер',a:'Классические и фейд-стрижки, сложные формы',c:'#d62828'},
+  {n:'Артур',r:'Барбер',a:'Бороды и королевское бритьё',c:'#2f55c8'},
+  {n:'Никита',r:'Барбер',a:'Короткие стрижки и детские',c:'#ffb703'}];
+const rub=v=>v.toLocaleString('ru-RU')+' ₽';
+const $=id=>document.getElementById(id);
+
+$('price').innerHTML=services.map(s=>`<div class="row"><div>${s.n}<small>${s.d} · ${s.t}</small></div><b>${rub(s.p)}</b></div>`).join('');
+const face=c=>`<svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="36" fill="${c}"/><circle cx="36" cy="30" r="13" fill="#f3d2b5"/><path d="M23 28c0-10 6-15 13-15s13 5 13 15c-3-5-8-7-13-7s-10 2-13 7z" fill="#1d1d1d"/><path d="M14 64c4-12 13-17 22-17s18 5 22 17" fill="#fff"/></svg>`;
+$('teamList').innerHTML=team.map(m=>`<div class="card">${face(m.c)}<h3>${m.n}</h3><p>${m.r}. ${m.a}</p><span class="tag">Можно выбрать при записи</span></div>`).join('');
+
+$('svc').innerHTML=services.map((s,i)=>`<option value="${i}">${s.n} — ${rub(s.p)}</option>`).join('');
+$('mst').innerHTML='<option value="">Любой свободный</option>'+team.map((m,i)=>`<option value="${i}">${m.n}</option>`).join('');
+
+const d=new Date(),iso=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('date').min=iso(d);$('date').value=iso(d);
+let time='';
+const hours=[10,11,12,13,14,15,16,17,18,19,20];
+function drawSlots(){
+  const seed=($('date').value+$('mst').value).split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+  const now=new Date(),today=$('date').value===iso(now);
+  $('slots').innerHTML=hours.map((h,i)=>{
+    const busy=(seed+i*7)%5===0||(today&&h<=now.getHours());
+    const t=h+':00';
+    return `<button type="button" class="slot" data-t="${t}" aria-pressed="${t===time&&!busy}" ${busy?'disabled':''}>${t}</button>`}).join('');
+  if(!$('slots').querySelector(`[aria-pressed=true]`))time='';
+  summary();
+}
+function summary(){
+  const s=services[$('svc').value],m=$('mst').value;
+  const dt=$('date').value?new Date($('date').value+'T00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'short'}):'—';
+  const rows=[['Услуга',s.n],['Мастер',m===''?'Любой':team[m].n],['Дата',dt],['Время',time||'не выбрано'],['Длительность',s.t]];
+  $('sumList').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+  $('total').textContent=rub(s.p);
+}
+$('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;time=b.dataset.t;
+  $('slots').querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed',x===b));summary()});
+['svc','mst','date'].forEach(id=>$(id).addEventListener('change',drawSlots));
+$('f').addEventListener('submit',e=>{e.preventDefault();
+  const ph=$('phone').value.replace(/\D/g,'');
+  let msg='';
+  if(!time)msg='Выберите время.';else if($('name').value.trim().length<2)msg='Напишите имя.';else if(ph.length<10)msg='Проверьте номер телефона.';
+  $('err').textContent=msg;if(msg)return;
+  $('bookBox').classList.add('done');$('bookBox').scrollIntoView({block:'start'})});
+$('again').addEventListener('click',()=>{$('bookBox').classList.remove('done');time='';drawSlots()});
+drawSlots();
+}</script>
+<a href="index.html" style="position:fixed;left:12px;bottom:12px;z-index:9;background:#111;color:#fff;padding:10px 14px;border-radius:999px;font:600 14px Manrope,sans-serif;text-decoration:none">← Наглый сайт</a>
+</body>
+</html>
